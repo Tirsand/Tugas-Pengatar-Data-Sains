@@ -1,0 +1,72 @@
+ # =============================================
+#  TUGAS 2 - PENGANTAR DATA SAINS
+#  Analisis Data Calon TNI
+#  Pastikan file "calon_tni.csv" ada di folder yang sama
+# =============================================
+
+import pandas as pd
+import numpy as np
+
+# === Membaca Data ===
+try:
+    df = pd.read_csv("calon_tni.csv")
+except FileNotFoundError:
+    print("❌ File 'calon_tni.csv' tidak ditemukan! Pastikan file ada di folder yang sama.")
+    exit()
+
+print("=== Data Calon TNI ===")
+print(df.to_string(index=False))
+
+# === Statistik Dasar Tinggi Badan ===
+print("\n=== Statistik Dasar Tinggi Badan ===")
+desc = df['tinggi'].describe()
+print(desc)
+
+rata2 = desc['mean']
+tertinggi = desc['max']
+terendah = desc['min']
+median = desc['50%']
+
+print(f"\nRata-rata tinggi  : {rata2:.2f} cm")
+print(f"Tertinggi          : {tertinggi:.0f} cm")
+print(f"Terendah           : {terendah:.0f} cm")
+print(f"Median             : {median:.0f} cm")
+
+# === Calon di atas rata-rata tinggi ===
+print("\n=== Calon di atas rata-rata tinggi ===")
+atas_rata = df[df['tinggi'] > rata2]
+print(atas_rata.to_string(index=False))
+
+# === Urutan dari Tertinggi ke Terendah ===
+print("\n=== Urutan dari Tertinggi ke Terendah ===")
+urut = df.sort_values(by='tinggi', ascending=False)
+print(urut.to_string(index=False))
+
+# === Menambahkan Kategori Tinggi Badan ===
+def kategori(tinggi):
+    if tinggi >= 180:
+        return "Tinggi"
+    elif tinggi >= 170:
+        return "Sedang"
+    else:
+        return "Pendek"
+
+df['kategori'] = df['tinggi'].apply(kategori)
+
+print("\n=== Data dengan Kategori ===")
+print(df.to_string(index=False))
+
+# === Jumlah Calon per Kategori ===
+print("\n=== Jumlah Calon per Kategori ===")
+jumlah_kategori = df['kategori'].value_counts().rename_axis('kategori').reset_index(name='count')
+print(jumlah_kategori.to_string(index=False))
+
+# === Statistik Lanjutan ===
+std = df['tinggi'].std()
+var = df['tinggi'].var()
+
+print("\n=== Statistik Lanjutan ===")
+print(f"Standar Deviasi : {std:.2f}")
+print(f"Variansi        : {var:.2f}")
+
+# ===
